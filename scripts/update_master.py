@@ -430,6 +430,15 @@ def check_sitemap_latest(latest):
     urls = play_whe_sitemap_urls()
     for url in reversed(urls):
         r = request(url, timeout=30, attempts=3)
+        found = [int(n) for n in re.findall(r"/play-whe-result/(\d{9})/", r.text)]
+        print(
+            f"sitemap_read file={url.rsplit('/', 1)[-1]} status={r.status_code} "
+            f"bytes={len(r.content)} type={r.headers.get('Content-Type', '')} "
+            f"cache={r.headers.get('X-Cache', '') or r.headers.get('CF-Cache-Status', '')} "
+            f"results={len(found)} highest={max(found) if found else None}"
+        )
+        if not found:
+            print("sitemap_head=" + repr(r.text[:200]))
         if expected in r.text:
             print(
                 f"sitemap_cross_check=passed draw=#{latest['draw_number']} "
