@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-10-14T01:48:31.901540+00:00",
+  "generated_at_utc": "2026-12-22T15:08:02.461871+00:00",
   "draw": {
-    "draw_number": 27545,
-    "date": "2026-10-13",
-    "draw_time": "7:00 PM",
-    "draw_minutes": 1140,
-    "winning_number": 32,
+    "draw_number": 27814,
+    "date": "2026-12-22",
+    "draw_time": "10:30 AM",
+    "draw_minutes": 630,
+    "winning_number": 9,
     "source_type": "official_nlcb_rest",
-    "source_url": "https://www.nlcbgames.com/play-whe-result/000027545/",
-    "source_post_id": 177966,
-    "source_published_at": "2026-10-13T19:30:59",
+    "source_url": "https://www.nlcbgames.com/play-whe-result/000027814/",
+    "source_post_id": 224697,
+    "source_published_at": "2026-12-22T10:45:53",
     "official_cross_checked": true
   }
 }
