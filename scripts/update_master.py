@@ -21,6 +21,7 @@ from bs4 import BeautifulSoup
 
 API_URL = "https://www.nlcbgames.com/wp-json/wp/v2/play-whe-result"
 SITEMAP_URL = "https://www.nlcbgames.com/play-whe-result-sitemap.xml"
+SITEMAP_INDEX_URL = "https://www.nlcbgames.com/sitemap_index.xml"
 CHECK_RESULTS_URL = "https://www.nlcbgames.com/check-results/"
 CHECK_RESULTS_RELAY = "https://r.jina.ai/http://www.nlcbgames.com/check-results/"
 DATA_DIR = Path("data")
@@ -405,16 +406,40 @@ def cross_check_latest(latest):
         f"Latest draw #{target} could not be verified on NLCB Check Results."
     )
 
-def check_sitemap_latest(latest):
-    # Lightweight structural check: current REST latest must appear in NLCB's
-    # Play Whe sitemap. This helps detect a REST/sitemap publishing mismatch.
-    r = request(SITEMAP_URL, timeout=30, attempts=3)
-    expected = f"/play-whe-result/{latest['draw_number']:09d}/"
-    if expected not in r.text:
-        raise RuntimeError(
-            f"Latest REST draw #{latest['draw_number']} is absent from NLCB sitemap."
+def play_whe_sitemap_urls():
+    # NLCB's sitemap plugin caps each file at 1000 URLs. Since Oct 2026 the
+    # newest results are in play-whe-result-sitemap2.xml (and later 3, 4...),
+    # so read every Play Whe result sitemap listed in the sitemap index.
+    try:
+        r = request(SITEMAP_INDEX_URL, timeout=30, attempts=3)
+        urls = re.findall(
+            r"<loc>\s*(https://www\.nlcbgames\.com/play-whe-result-sitemap\d*\.xml)\s*</loc>",
+            r.text,
         )
-    print(f"sitemap_cross_check=passed draw=#{latest['draw_number']}")
+        if urls:
+            return list(dict.fromkeys(urls))
+        print("sitemap_index_has_no_play_whe_entries; using base sitemap only")
+    except Exception as exc:
+        print(f"sitemap_index_failed={exc}; using base sitemap only")
+    return [SITEMAP_URL]
+
+def check_sitemap_latest(latest):
+    # Lightweight structural check: current REST latest must appear in one of
+    # NLCB's Play Whe sitemaps. This helps detect a REST/sitemap publishing mismatch.
+    expected = f"/play-whe-result/{latest['draw_number']:09d}/"
+    urls = play_whe_sitemap_urls()
+    for url in reversed(urls):
+        r = request(url, timeout=30, attempts=3)
+        if expected in r.text:
+            print(
+                f"sitemap_cross_check=passed draw=#{latest['draw_number']} "
+                f"sitemap={url.rsplit('/', 1)[-1]}"
+            )
+            return
+    raise RuntimeError(
+        f"Latest REST draw #{latest['draw_number']} is absent from NLCB sitemaps "
+        f"({len(urls)} checked)."
+    )
 
 def write_master(rows, source_meta, sequence_gaps):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -495,7 +520,20 @@ def main():
     else:
         print("mode=incremental_rest")
         fresh, source_meta = fetch_recent_history()
-        rows = merge_rows(existing, fresh)
+        existing_max = max(r["draw_number"] for r in existing)
+        fresh_min = min((r["draw_number"] for r in fresh), default=existing_max)
+        if fresh_min > existing_max + 1:
+            # The master fell behind further than the recent window covers (for
+            # example after an outage). Catch up from the full official history
+            # instead of failing on a gap forever.
+            print(
+                f"mode=catch_up_full_rest stored_latest=#{existing_max} "
+                f"recent_window_starts=#{fresh_min}"
+            )
+            official_rows, source_meta = fetch_full_history()
+            rows = merge_rows(existing, official_rows)
+        else:
+            rows = merge_rows(existing, fresh)
 
     rows, sequence_gaps = validate_history(rows)
     latest = rows[-1]
