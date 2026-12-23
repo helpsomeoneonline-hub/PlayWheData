@@ -1,35 +1,26 @@
 {
   "schema_version": 3,
-  "generated_at_utc": "2026-12-22T20:50:10.234845+00:00",
+  "generated_at_utc": "2026-12-23T01:02:17.975618+00:00",
   "source": "Official NLCB Play Whe WordPress REST API",
   "source_api_url": "https://www.nlcbgames.com/wp-json/wp/v2/play-whe-result",
   "source_sitemap_url": "https://www.nlcbgames.com/play-whe-result-sitemap.xml",
   "check_results_url": "https://www.nlcbgames.com/check-results/",
   "integrity_status": "verified_with_source_gaps",
   "source_counts": {
-    "official_nlcb_rest": 1263
+    "official_nlcb_rest": 1264
   },
   "historical_source_url": null,
-  "total_draws": 1263,
-  "source_total_posts": 1271,
+  "total_draws": 1264,
+  "source_total_posts": 1272,
   "earliest_draw_number": 26552,
   "earliest_date": "2026-01-31",
-  "latest_draw_number": 27816,
+  "latest_draw_number": 27817,
   "latest_date": "2026-12-22",
-  "latest_draw_time": "4:00 PM",
-  "latest_winning_number": 33,
-  "history_sha256": "541be6d69aba5a28a73366bf11170c2daf6029bd07867040fc98b130fdde85d5",
-  "rest_pages_scanned": 13,
-  "skipped_non_draw_slugs": [
-    "000026649-2",
-    "000026732-2",
-    "000027004-2",
-    "000027166-2",
-    "000027432-2",
-    "000027432-3",
-    "000027460-2",
-    "000027461-2"
-  ],
+  "latest_draw_time": "7:00 PM",
+  "latest_winning_number": 31,
+  "history_sha256": "7b2c7f1cbcce709753efb44c13ba5db129f21494aa0fa060bb15d035435a3a35",
+  "rest_pages_scanned": 1,
+  "skipped_non_draw_slugs": [],
   "duplicate_source_posts": [],
   "sequence_gaps": [
     {
