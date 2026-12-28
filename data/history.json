@@ -15358,5 +15358,53 @@
     "source_post_id": 227808,
     "source_published_at": "2026-12-27T19:32:25",
     "official_cross_checked": true
+  },
+  {
+    "draw_number": 27834,
+    "date": "2026-12-28",
+    "draw_time": "10:30 AM",
+    "draw_minutes": 630,
+    "winning_number": 21,
+    "source_type": "official_nlcb_rest",
+    "source_url": "https://www.nlcbgames.com/play-whe-result/000027834/",
+    "source_post_id": 228185,
+    "source_published_at": "2026-12-28T11:00:57",
+    "official_cross_checked": true
+  },
+  {
+    "draw_number": 27835,
+    "date": "2026-12-28",
+    "draw_time": "1:00 PM",
+    "draw_minutes": 780,
+    "winning_number": 36,
+    "source_type": "official_nlcb_rest",
+    "source_url": "https://www.nlcbgames.com/play-whe-result/000027835/",
+    "source_post_id": 228278,
+    "source_published_at": "2026-12-28T13:31:15",
+    "official_cross_checked": true
+  },
+  {
+    "draw_number": 27836,
+    "date": "2026-12-28",
+    "draw_time": "4:00 PM",
+    "draw_minutes": 960,
+    "winning_number": 16,
+    "source_type": "official_nlcb_rest",
+    "source_url": "https://www.nlcbgames.com/play-whe-result/000027836/",
+    "source_post_id": 228379,
+    "source_published_at": "2026-12-28T16:15:36",
+    "official_cross_checked": true
+  },
+  {
+    "draw_number": 27837,
+    "date": "2026-12-28",
+    "draw_time": "7:00 PM",
+    "draw_minutes": 1140,
+    "winning_number": 23,
+    "source_type": "official_nlcb_rest",
+    "source_url": "https://www.nlcbgames.com/play-whe-result/000027837/",
+    "source_post_id": 228493,
+    "source_published_at": "2026-12-28T19:17:05",
+    "official_cross_checked": true
   }
 ]
