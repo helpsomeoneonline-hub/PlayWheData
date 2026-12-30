@@ -15442,5 +15442,17 @@
     "source_post_id": 229072,
     "source_published_at": "2026-12-29T16:15:48",
     "official_cross_checked": true
+  },
+  {
+    "draw_number": 27841,
+    "date": "2026-12-29",
+    "draw_time": "7:00 PM",
+    "draw_minutes": 1140,
+    "winning_number": 18,
+    "source_type": "official_nlcb_rest",
+    "source_url": "https://www.nlcbgames.com/play-whe-result/000027841/",
+    "source_post_id": 229197,
+    "source_published_at": "2026-12-29T19:32:28",
+    "official_cross_checked": true
   }
 ]
