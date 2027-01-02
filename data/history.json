@@ -15586,5 +15586,17 @@
     "source_post_id": 231151,
     "source_published_at": "2027-01-01T16:15:31",
     "official_cross_checked": true
+  },
+  {
+    "draw_number": 27853,
+    "date": "2027-01-01",
+    "draw_time": "7:00 PM",
+    "draw_minutes": 1140,
+    "winning_number": 31,
+    "source_type": "official_nlcb_rest",
+    "source_url": "https://www.nlcbgames.com/play-whe-result/000027853/",
+    "source_post_id": 231272,
+    "source_published_at": "2027-01-01T19:32:05",
+    "official_cross_checked": true
   }
 ]
